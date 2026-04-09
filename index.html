@@ -1,0 +1,3946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Coffee Culture — a premium specialty coffee experience. Explore our curated menu, order for delivery, and join our community.">
+<title>Coffee Culture — Specialty Coffee Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==================== CSS CUSTOM PROPERTIES ==================== */
+:root {
+  --color-espresso: #1C0F0A;
+  --color-roast: #3B1F14;
+  --color-crema: #C8955A;
+  --color-milk: #F5EFE6;
+  --color-foam: #FDF8F2;
+  --color-charcoal: #2E2E2E;
+  --color-muted: #7A6A5E;
+  --color-border: #DDD0C4;
+  --color-success: #4A7C59;
+  --color-danger: #8B2E2E;
+  --nav-height: 72px;
+}
+
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--color-charcoal);
+  background-color: var(--color-milk);
+  padding-top: var(--nav-height);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  border: none;
+  outline: none;
+}
+
+input, textarea, select {
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==================== IMAGE PLACEHOLDERS ==================== */
+.img-placeholder {
+  background-color: var(--color-roast);
+  color: var(--color-crema);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  user-select: none;
+}
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  background-color: var(--color-espresso);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  transition: height 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  height: 58px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-crema);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--color-milk);
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--color-crema);
+}
+
+.nav-links a.active {
+  color: var(--color-crema);
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--color-crema);
+  border-radius: 50%;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--color-crema);
+  color: var(--color-crema);
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-ghost:hover {
+  background: var(--color-crema);
+  color: var(--color-espresso);
+}
+
+.btn-filled {
+  background: var(--color-crema);
+  color: var(--color-espresso);
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1.5px solid var(--color-crema);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-filled:hover {
+  background: #b8843f;
+  border-color: #b8843f;
+}
+
+.nav-user-greeting {
+  color: var(--color-milk);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: none;
+}
+
+.nav-user-greeting span {
+  color: var(--color-crema);
+  font-weight: 600;
+}
+
+.nav-signout {
+  color: var(--color-crema);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  display: none;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-milk);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  width: 100%;
+  background: var(--color-espresso);
+  flex-direction: column;
+  padding: 16px 32px 24px;
+  gap: 12px;
+  z-index: 999;
+  border-top: 1px solid rgba(200,149,90,0.2);
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+.mobile-menu a {
+  color: var(--color-milk);
+  font-size: 1rem;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: color 0.2s;
+}
+
+.mobile-menu a:hover,
+.mobile-menu a.active {
+  color: var(--color-crema);
+}
+
+/* Cart Button (floating) */
+.cart-btn-floating {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-crema);
+  color: var(--color-espresso);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 998;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  transition: transform 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-btn-floating:hover {
+  transform: scale(1.08);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--color-danger);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.cart-badge.pulse {
+  animation: badgePulse 0.3s ease;
+}
+
+@keyframes badgePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* ==================== PAGE SECTIONS ==================== */
+.page-section {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.page-section.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ==================== HOME PAGE ==================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: var(--color-roast);
+  z-index: 0;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(28,15,10,0.6) 0%, rgba(28,15,10,0.85) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 700px;
+  padding: 0 24px;
+}
+
+.hero-label {
+  text-transform: uppercase;
+  color: var(--color-crema);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.hero-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.hero-sub {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.1rem;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-btn-filled {
+  background: var(--color-crema);
+  color: var(--color-espresso);
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+  border: 2px solid var(--color-crema);
+}
+
+.hero-btn-filled:hover {
+  background: #b8843f;
+  border-color: #b8843f;
+}
+
+.hero-btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.6);
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.hero-btn-ghost:hover {
+  border-color: #fff;
+  background: rgba(255,255,255,0.1);
+}
+
+/* Features Strip */
+.features-strip {
+  background: var(--color-foam);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.features-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 32px 24px;
+  flex-wrap: wrap;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 32px;
+  position: relative;
+}
+
+.feature-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 32px;
+  background: var(--color-border);
+}
+
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-crema);
+  color: var(--color-espresso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.feature-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+  white-space: nowrap;
+}
+
+/* Signatures Section */
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+.signatures-section {
+  padding: 100px 0;
+}
+
+.signatures-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.signature-card {
+  background: var(--color-foam);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.signature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.signature-card .img-placeholder {
+  height: 200px;
+  border-radius: 0;
+}
+
+.signature-card-body {
+  padding: 24px;
+}
+
+.signature-card-body h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-bottom: 8px;
+}
+
+.signature-card-body p {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.signature-card-body .price {
+  color: var(--color-crema);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.signature-card-body .btn-filled {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+/* About Teaser */
+.about-teaser {
+  padding: 100px 0;
+  background: var(--color-foam);
+}
+
+.about-teaser-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-teaser .img-placeholder {
+  height: 400px;
+}
+
+.about-teaser-text h2 {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 20px;
+}
+
+.about-teaser-text p {
+  color: var(--color-charcoal);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.about-teaser-text .btn-filled {
+  margin-top: 8px;
+}
+
+/* Testimonial Teaser */
+.testimonial-teaser {
+  padding: 80px 0;
+  text-align: center;
+  background: var(--color-espresso);
+  color: var(--color-milk);
+}
+
+.testimonial-teaser .quote-marks {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  color: var(--color-crema);
+  line-height: 1;
+  margin-bottom: -20px;
+}
+
+.testimonial-teaser blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  max-width: 700px;
+  margin: 0 auto 16px;
+  line-height: 1.6;
+}
+
+.testimonial-teaser .reviewer-name {
+  color: var(--color-crema);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.testimonial-teaser a {
+  color: var(--color-crema);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--color-espresso);
+  color: var(--color-milk);
+  padding: 60px 0 0;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-crema);
+  margin-bottom: 12px;
+}
+
+.footer-desc {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-crema);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.footer-col a, .footer-col p {
+  display: block;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--color-crema);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 20px 0;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.8rem;
+}
+
+/* ==================== MENU PAGE ==================== */
+.menu-page {
+  padding: 80px 0;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-foam);
+  color: var(--color-charcoal);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-crema);
+  color: var(--color-crema);
+}
+
+.filter-btn.active {
+  background: var(--color-crema);
+  color: var(--color-espresso);
+  border-color: var(--color-crema);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.menu-card {
+  background: var(--color-foam);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.menu-card .img-placeholder {
+  height: 200px;
+  border-radius: 0;
+}
+
+.popular-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-crema);
+  color: var(--color-espresso);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.menu-card-body {
+  padding: 20px;
+}
+
+.menu-card-body h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-bottom: 4px;
+}
+
+.menu-card-body .category-label {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.menu-card-body .description {
+  font-size: 0.88rem;
+  color: var(--color-charcoal);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.menu-card-body .price {
+  color: var(--color-crema);
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  background: var(--color-foam);
+  border: none;
+  font-size: 1.1rem;
+  color: var(--color-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.qty-btn:hover {
+  background: var(--color-border);
+}
+
+.qty-display {
+  width: 40px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #fff;
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--color-espresso);
+  color: var(--color-milk);
+  border: none;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.add-to-cart-btn:hover {
+  background: var(--color-roast);
+}
+
+/* ==================== CART SIDEBAR ==================== */
+.cart-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 400px;
+  max-width: 100%;
+  height: 100%;
+  background: var(--color-foam);
+  z-index: 1101;
+  transition: right 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+}
+
+.cart-sidebar.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+}
+
+.cart-close-btn {
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 1.2rem;
+  color: var(--color-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.cart-close-btn:hover {
+  background: var(--color-border);
+}
+
+.cart-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 48px 0;
+  color: var(--color-muted);
+}
+
+.cart-empty p {
+  margin-bottom: 16px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border);
+  align-items: center;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-bottom: 4px;
+}
+
+.cart-item-info .cart-item-price {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cart-item-qty button {
+  width: 28px;
+  height: 28px;
+  background: #fff;
+  border: none;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-item-qty span {
+  width: 32px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+}
+
+.cart-item-total {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-crema);
+  min-width: 60px;
+  text-align: right;
+}
+
+.cart-item-remove {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.cart-footer {
+  padding: 24px;
+  border-top: 1px solid var(--color-border);
+  background: #fff;
+}
+
+.cart-totals {
+  margin-bottom: 16px;
+}
+
+.cart-totals .total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.cart-totals .total-row.grand-total {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-espresso);
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.cart-checkout-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--color-crema);
+  color: var(--color-espresso);
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+  margin-bottom: 8px;
+}
+
+.cart-checkout-btn:hover {
+  background: #b8843f;
+}
+
+.cart-empty-link {
+  display: block;
+  text-align: center;
+  color: var(--color-danger);
+  font-size: 0.85rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ==================== MODALS ==================== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  padding: 24px;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--color-foam);
+  border-radius: 8px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 40px;
+  position: relative;
+  transform: scale(0.95);
+  transition: transform 0.3s;
+}
+
+.modal-overlay.open .modal {
+  transform: scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 1.1rem;
+  color: var(--color-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.modal-close:hover {
+  background: var(--color-border);
+}
+
+.modal h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 4px;
+}
+
+.modal .modal-sub {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background: #fff;
+  color: var(--color-charcoal);
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--color-crema);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-error {
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: none;
+}
+
+.form-group.has-error input,
+.form-group.has-error textarea,
+.form-group.has-error select {
+  border-color: var(--color-danger);
+}
+
+.form-group.has-error .form-error {
+  display: block;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.form-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.form-divider::before,
+.form-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.form-divider span {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.form-link {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.form-link a, .form-link button {
+  color: var(--color-crema);
+  font-weight: 600;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-crema);
+}
+
+.checkbox-group label {
+  font-size: 0.85rem;
+  color: var(--color-charcoal);
+  margin: 0;
+}
+
+.form-message {
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  display: none;
+}
+
+.form-message.success {
+  background: rgba(74,124,89,0.1);
+  color: var(--color-success);
+  border: 1px solid rgba(74,124,89,0.3);
+}
+
+.form-message.error {
+  background: rgba(139,46,46,0.1);
+  color: var(--color-danger);
+  border: 1px solid rgba(139,46,46,0.3);
+}
+
+.form-message.show {
+  display: block;
+}
+
+/* ==================== CHECKOUT MODAL ==================== */
+.checkout-modal {
+  max-width: 600px;
+}
+
+.checkout-step {
+  display: none;
+}
+
+.checkout-step.active {
+  display: block;
+}
+
+.checkout-items {
+  margin-bottom: 20px;
+}
+
+.checkout-item-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.checkout-totals {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--color-border);
+}
+
+.checkout-totals .total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.checkout-totals .total-row.grand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-espresso);
+}
+
+/* Order Confirmation */
+.order-confirmation {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.checkmark-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-success);
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkmark-circle::after {
+  content: '';
+  width: 20px;
+  height: 36px;
+  border: solid #fff;
+  border-width: 0 4px 4px 0;
+  transform: rotate(45deg);
+  margin-top: -6px;
+}
+
+.order-confirmation h3 {
+  font-size: 1.8rem;
+  color: var(--color-espresso);
+  margin-bottom: 8px;
+}
+
+.order-id {
+  font-size: 1.1rem;
+  color: var(--color-crema);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.order-eta {
+  color: var(--color-muted);
+  margin-bottom: 8px;
+}
+
+.order-address-summary {
+  color: var(--color-charcoal);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.confirmation-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==================== DELIVERY PAGE ==================== */
+.delivery-page {
+  padding: 80px 0;
+}
+
+.delivery-empty {
+  text-align: center;
+  padding: 60px 0;
+}
+
+.delivery-empty h3 {
+  font-size: 1.4rem;
+  color: var(--color-espresso);
+  margin-bottom: 12px;
+}
+
+.delivery-empty p {
+  color: var(--color-muted);
+  margin-bottom: 24px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.delivery-info-static {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.delivery-info-card {
+  background: var(--color-foam);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 24px;
+  text-align: center;
+}
+
+.delivery-info-card h4 {
+  font-size: 1rem;
+  color: var(--color-espresso);
+  margin-bottom: 8px;
+}
+
+.delivery-info-card p {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Active Order */
+.delivery-active {
+  display: none;
+}
+
+.delivery-order-header {
+  background: var(--color-foam);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.delivery-order-header h3 {
+  color: var(--color-crema);
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.delivery-order-header p {
+  font-size: 0.9rem;
+  color: var(--color-charcoal);
+  margin-bottom: 4px;
+}
+
+.countdown-display {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.countdown-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  color: var(--color-espresso);
+  letter-spacing: 4px;
+}
+
+.countdown-label {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.progress-bar-container {
+  background: var(--color-border);
+  border-radius: 100px;
+  height: 12px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-crema), var(--color-success));
+  border-radius: 100px;
+  width: 0%;
+  transition: width 1s linear;
+}
+
+.status-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  position: relative;
+  padding: 0 20px;
+}
+
+.status-steps::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 40px;
+  right: 40px;
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.status-step {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  background: var(--color-foam);
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.status-step.completed .step-dot {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.status-step.completed .step-dot::after {
+  content: '';
+  width: 8px;
+  height: 14px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-top: -2px;
+}
+
+.status-step.current .step-dot {
+  border-color: var(--color-crema);
+  background: var(--color-crema);
+  animation: stepPulse 1.5s infinite;
+}
+
+@keyframes stepPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200,149,90,0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(200,149,90,0); }
+}
+
+.step-label {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.status-step.completed .step-label,
+.status-step.current .step-label {
+  color: var(--color-charcoal);
+  font-weight: 600;
+}
+
+.delivery-details-panel {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  background: var(--color-foam);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 24px;
+}
+
+.detail-item h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-muted);
+  margin-bottom: 4px;
+}
+
+.detail-item p {
+  font-size: 0.95rem;
+  color: var(--color-charcoal);
+  font-weight: 500;
+}
+
+.delivered-message {
+  text-align: center;
+  padding: 24px;
+  background: rgba(74,124,89,0.1);
+  border-radius: 4px;
+  margin-top: 24px;
+  display: none;
+}
+
+.delivered-message p {
+  color: var(--color-success);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* ==================== ABOUT PAGE ==================== */
+.about-page {
+  padding: 0;
+}
+
+.about-hero-banner {
+  position: relative;
+  height: 50vh;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.about-hero-banner .img-placeholder {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border-radius: 0;
+}
+
+.about-hero-overlay {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  background: rgba(28,15,10,0.65);
+  padding: 40px 60px;
+  border-radius: 4px;
+}
+
+.about-hero-overlay h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.about-hero-overlay p {
+  color: var(--color-crema);
+  font-size: 1rem;
+}
+
+.about-story {
+  padding: 100px 0;
+}
+
+.about-story-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-story-text h2 {
+  font-size: clamp(2rem, 4vw, 2.4rem);
+  color: var(--color-espresso);
+  margin-bottom: 20px;
+}
+
+.about-story-text p {
+  color: var(--color-charcoal);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.about-story .img-placeholder {
+  height: 400px;
+}
+
+.about-values {
+  padding: 100px 0;
+  background: var(--color-roast);
+  color: var(--color-milk);
+}
+
+.about-values .section-heading h2 {
+  color: var(--color-milk);
+}
+
+.about-values .section-heading p {
+  color: rgba(255,255,255,0.6);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.value-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  padding: 32px;
+  text-align: center;
+}
+
+.value-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-crema);
+  color: var(--color-espresso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 auto 16px;
+}
+
+.value-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: var(--color-crema);
+}
+
+.value-card p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.about-team {
+  padding: 100px 0;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.team-card {
+  background: var(--color-foam);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.team-card:hover {
+  transform: translateY(-3px);
+}
+
+.team-card .img-placeholder {
+  height: 220px;
+  border-radius: 0;
+}
+
+.team-card-body {
+  padding: 20px;
+}
+
+.team-card-body h3 {
+  font-size: 1.1rem;
+  color: var(--color-espresso);
+  margin-bottom: 2px;
+}
+
+.team-card-body .role {
+  color: var(--color-crema);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.team-card-body p {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.about-timeline {
+  padding: 100px 0;
+  background: var(--color-foam);
+}
+
+.timeline {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -33px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-crema);
+  border: 3px solid var(--color-foam);
+  box-shadow: 0 0 0 2px var(--color-crema);
+}
+
+.timeline-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-crema);
+  margin-bottom: 4px;
+}
+
+.timeline-text {
+  color: var(--color-charcoal);
+  font-size: 0.95rem;
+}
+
+/* ==================== REVIEWS PAGE ==================== */
+.reviews-page {
+  padding: 80px 0;
+}
+
+.review-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--color-foam);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.review-avg-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+}
+
+.review-avg-text {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.review-stars-display {
+  display: flex;
+  gap: 4px;
+}
+
+.star-filled {
+  width: 18px;
+  height: 18px;
+  background: var(--color-crema);
+  border-radius: 2px;
+}
+
+.star-empty {
+  width: 18px;
+  height: 18px;
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+.review-total-count {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.reviews-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.review-sort select {
+  padding: 8px 12px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  background: var(--color-foam);
+  color: var(--color-charcoal);
+}
+
+.review-filter-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.review-filter-btn {
+  padding: 6px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-foam);
+  color: var(--color-charcoal);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.review-filter-btn:hover {
+  border-color: var(--color-crema);
+}
+
+.review-filter-btn.active {
+  background: var(--color-crema);
+  color: var(--color-espresso);
+  border-color: var(--color-crema);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.review-card {
+  background: var(--color-foam);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 24px;
+  transition: transform 0.2s;
+}
+
+.review-card:hover {
+  transform: translateY(-2px);
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.review-card .reviewer {
+  font-weight: 600;
+  color: var(--color-espresso);
+}
+
+.review-card .review-date {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.review-card .review-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+
+.review-card .review-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-bottom: 8px;
+}
+
+.review-card .review-body {
+  color: var(--color-charcoal);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Write Review Form */
+.write-review-section {
+  background: var(--color-foam);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 40px;
+}
+
+.write-review-section h3 {
+  font-size: 1.6rem;
+  color: var(--color-espresso);
+  margin-bottom: 24px;
+}
+
+.star-selector {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.star-select-btn {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-foam);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.star-select-btn:hover {
+  border-color: var(--color-crema);
+}
+
+.star-select-btn.active {
+  background: var(--color-crema);
+  border-color: var(--color-crema);
+}
+
+/* ==================== CONTACT PAGE ==================== */
+.contact-page {
+  padding: 80px 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.contact-form-section h2 {
+  font-size: clamp(2rem, 4vw, 2.4rem);
+  color: var(--color-espresso);
+  margin-bottom: 8px;
+}
+
+.contact-form-section .sub {
+  color: var(--color-muted);
+  margin-bottom: 32px;
+}
+
+.contact-info-section {
+  padding-top: 16px;
+}
+
+.contact-info-block {
+  margin-bottom: 24px;
+}
+
+.contact-info-block h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-crema);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.contact-info-block p {
+  color: var(--color-charcoal);
+  font-size: 0.95rem;
+}
+
+.map-placeholder {
+  min-height: 300px;
+  margin-top: 24px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.social-link {
+  padding: 8px 20px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: var(--color-charcoal);
+  transition: all 0.2s;
+}
+
+.social-link:hover {
+  border-color: var(--color-crema);
+  color: var(--color-crema);
+}
+
+/* ==================== TOAST NOTIFICATIONS ==================== */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+}
+
+.toast {
+  background: var(--color-espresso);
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  min-width: 280px;
+  max-width: 420px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  animation: toastIn 0.3s ease;
+  border-left: 4px solid var(--color-success);
+}
+
+.toast.error {
+  border-left-color: var(--color-danger);
+}
+
+.toast.out {
+  animation: toastOut 0.3s ease forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(40px); }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .signatures-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-story-inner,
+  .about-teaser-inner {
+    grid-template-columns: 1fr;
+  }
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 60px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobile-menu {
+    /* controlled by JS .open class */
+  }
+
+  .nav-right .btn-ghost,
+  .nav-right .btn-filled {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+
+  .signatures-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .delivery-info-static {
+    grid-template-columns: 1fr;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-steps {
+    flex-direction: column;
+    gap: 20px;
+    padding: 0;
+  }
+
+  .status-steps::before {
+    left: 16px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    right: auto;
+  }
+
+  .status-step {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .step-dot {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .delivery-details-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    max-height: 100vh;
+    border-radius: 0;
+    padding: 24px;
+  }
+
+  .features-inner {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .feature-item::after {
+    display: none;
+  }
+
+  .review-summary-bar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-teaser-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .write-review-section {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar" id="navbar">
+  <a class="nav-brand" onclick="navigateTo('home')">Coffee Culture</a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" data-page="home" class="nav-link active" onclick="navigateTo('home'); return false;">Home</a></li>
+    <li><a href="#" data-page="menu" class="nav-link" onclick="navigateTo('menu'); return false;">Menu</a></li>
+    <li><a href="#" data-page="delivery" class="nav-link" onclick="navigateTo('delivery'); return false;">Delivery</a></li>
+    <li><a href="#" data-page="about" class="nav-link" onclick="navigateTo('about'); return false;">About</a></li>
+    <li><a href="#" data-page="reviews" class="nav-link" onclick="navigateTo('reviews'); return false;">Reviews</a></li>
+    <li><a href="#" data-page="contact" class="nav-link" onclick="navigateTo('contact'); return false;">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <span class="nav-user-greeting" id="navGreeting">Hello, <span id="navUserName"></span></span>
+    <button class="nav-signout" id="navSignOut" onclick="signOut()">Sign Out</button>
+    <button class="btn-ghost" id="navSignInBtn" onclick="openModal('signin')">Sign In</button>
+    <button class="btn-filled" id="navSignUpBtn" onclick="openModal('signup')">Sign Up</button>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" data-page="home" class="mobile-link active" onclick="navigateTo('home'); return false;">Home</a>
+  <a href="#" data-page="menu" class="mobile-link" onclick="navigateTo('menu'); return false;">Menu</a>
+  <a href="#" data-page="delivery" class="mobile-link" onclick="navigateTo('delivery'); return false;">Delivery</a>
+  <a href="#" data-page="about" class="mobile-link" onclick="navigateTo('about'); return false;">About</a>
+  <a href="#" data-page="reviews" class="mobile-link" onclick="navigateTo('reviews'); return false;">Reviews</a>
+  <a href="#" data-page="contact" class="mobile-link" onclick="navigateTo('contact'); return false;">Contact</a>
+</div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<section class="page-section active" id="page-home">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg" style="background-image: url('homepage coffee.png'); background-size: cover; background-position: center;"></div>
+    <div class="hero-content">
+      <p class="hero-label">Specialty Coffee</p>
+      <h1 class="hero-heading">Where Every Cup Tells a Story</h1>
+      <p class="hero-sub">Crafted with precision. Served with warmth. Rooted in culture.</p>
+      <div class="hero-buttons">
+        <button class="hero-btn-filled" onclick="navigateTo('menu')">Explore Our Menu</button>
+        <button class="hero-btn-ghost" onclick="navigateTo('about')">Our Story</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Strip -->
+  <div class="features-strip">
+    <div class="features-inner">
+      <div class="feature-item">
+        <div class="feature-icon">&diams;</div>
+        <span class="feature-label">Single Origin Beans</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&circ;</div>
+        <span class="feature-label">Artisan Roasting</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&rarr;</div>
+        <span class="feature-label">In-Store & Delivery</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&bull;</div>
+        <span class="feature-label">Fresh Daily</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signatures -->
+  <div class="signatures-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Our Signatures</h2>
+        <p>Handpicked favorites crafted to perfection</p>
+      </div>
+      <div class="signatures-grid" id="signaturesGrid"></div>
+    </div>
+  </div>
+
+  <!-- About Teaser -->
+  <div class="about-teaser">
+    <div class="container">
+      <div class="about-teaser-inner">
+        <img src="Cafe interior.jpg" alt="Cafe Ambiance" style="height: 400px; width: 100%; object-fit: cover; border-radius: 4px;">
+        <div class="about-teaser-text">
+          <h2>Rooted in Ritual</h2>
+          <p>At Coffee Culture, every cup is a ceremony. We believe in the slow, deliberate rhythm of hand-grinding beans, of watching water cascade through a pour-over filter, of that first aromatic sip that anchors your morning.</p>
+          <p>Our beans are sourced directly from farmers who share our commitment to quality and sustainability. From the highlands of Ethiopia to the volcanic soils of Colombia, every origin tells a story.</p>
+          <button class="btn-filled" onclick="navigateTo('about')">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonial Teaser -->
+  <div class="testimonial-teaser">
+    <div class="container">
+      <div class="quote-marks">&ldquo;</div>
+      <blockquote id="featuredQuote"></blockquote>
+      <p class="reviewer-name" id="featuredReviewer"></p>
+      <a href="#" onclick="navigateTo('reviews'); return false;">Read All Reviews</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">Coffee Culture</div>
+          <p class="footer-desc">A premium specialty coffee experience, rooted in craft, community, and the pursuit of the perfect cup.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="navigateTo('menu'); return false;">Menu</a>
+          <a href="#" onclick="navigateTo('about'); return false;">About Us</a>
+          <a href="#" onclick="navigateTo('reviews'); return false;">Reviews</a>
+          <a href="#" onclick="navigateTo('contact'); return false;">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <p>Mon - Fri: 7am - 9pm</p>
+          <p>Sat - Sun: 8am - 10pm</p>
+        </div>
+        <div class="footer-col">
+          <h4>Find Us</h4>
+          <p>42 Brew Lane</p>
+          <p>Coffee District</p>
+          <p>Hyderabad 500001</p>
+        </div>
+      </div>
+      <div class="footer-bottom">2024 Coffee Culture. All rights reserved.</div>
+    </div>
+  </footer>
+</section>
+
+<!-- ==================== MENU PAGE ==================== -->
+<section class="page-section" id="page-menu">
+  <div class="menu-page">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Our Menu</h2>
+        <p>Carefully crafted beverages and baked goods, made fresh every day.</p>
+      </div>
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DELIVERY PAGE ==================== -->
+<section class="page-section" id="page-delivery">
+  <div class="delivery-page">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Delivery Tracker</h2>
+      </div>
+
+      <!-- Empty State -->
+      <div class="delivery-empty" id="deliveryEmpty">
+        <h3>No active delivery at the moment.</h3>
+        <p>Place an order from our menu to start tracking your delivery here in real time.</p>
+        <button class="btn-filled" onclick="navigateTo('menu')">Order Now</button>
+        <div class="delivery-info-static">
+          <div class="delivery-info-card">
+            <h4>Delivery Area</h4>
+            <p>We deliver within 10km of our store</p>
+          </div>
+          <div class="delivery-info-card">
+            <h4>Delivery Hours</h4>
+            <p>Daily 8am - 9pm</p>
+          </div>
+          <div class="delivery-info-card">
+            <h4>Delivery Fee</h4>
+            <p>49 INR (Free above 500 INR)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Order -->
+      <div class="delivery-active" id="deliveryActive">
+        <div class="delivery-order-header">
+          <h3 id="deliveryOrderId"></h3>
+          <p id="deliveryAddress"></p>
+          <p id="deliveryItems"></p>
+        </div>
+
+        <div class="countdown-display">
+          <div class="countdown-time" id="countdownTime">00:00</div>
+          <p class="countdown-label">remaining</p>
+        </div>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <div class="status-steps" id="statusSteps">
+          <div class="status-step" data-step="0">
+            <div class="step-dot"></div>
+            <span class="step-label">Order Confirmed</span>
+          </div>
+          <div class="status-step" data-step="1">
+            <div class="step-dot"></div>
+            <span class="step-label">Being Prepared</span>
+          </div>
+          <div class="status-step" data-step="2">
+            <div class="step-dot"></div>
+            <span class="step-label">Out for Delivery</span>
+          </div>
+          <div class="status-step" data-step="3">
+            <div class="step-dot"></div>
+            <span class="step-label">Delivered</span>
+          </div>
+        </div>
+
+        <div class="delivery-details-panel">
+          <div class="detail-item">
+            <h4>Estimated Delivery</h4>
+            <p id="deliveryETA"></p>
+          </div>
+          <div class="detail-item">
+            <h4>Delivery Address</h4>
+            <p id="deliveryAddressDetail"></p>
+          </div>
+          <div class="detail-item">
+            <h4>Contact Phone</h4>
+            <p id="deliveryPhone"></p>
+          </div>
+          <div class="detail-item">
+            <h4>Order Total</h4>
+            <p id="deliveryTotal"></p>
+          </div>
+        </div>
+
+        <div class="delivered-message" id="deliveredMessage">
+          <p>Your order has been delivered. Enjoy your coffee!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<section class="page-section" id="page-about">
+  <div class="about-page">
+    <!-- Hero Banner -->
+    <div class="about-hero-banner">
+      <img src="Cafe interior.jpg" alt="Cafe Interior" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:0;object-fit:cover;">
+      <div class="about-hero-overlay">
+        <h1>Our Story</h1>
+        <p>Born from a love of craft, community, and the perfect cup.</p>
+      </div>
+    </div>
+
+    <!-- Story Section -->
+    <div class="about-story">
+      <div class="container">
+        <div class="about-story-inner">
+          <div class="about-story-text">
+            <h2>How It All Began</h2>
+            <p>Coffee Culture was born in 2018 from a simple conviction: that coffee is more than a commodity — it is a craft, a ritual, and a bridge between people. Our founders, tired of the mass-produced monotony of chain cafes, set out to build a space where quality was non-negotiable and every cup was a small celebration.</p>
+            <p>We source our beans directly from single-origin farms across Ethiopia, Colombia, Guatemala, and India. Every lot is carefully selected for its unique flavour profile — from the bright, floral notes of a washed Yirgacheffe to the deep chocolatey warmth of a Colombian Supremo. Our in-house roasting program ensures that each batch is roasted to order, never sitting on shelves. Freshness is our obsession.</p>
+            <p>Beyond the beans, Coffee Culture is about community. Our cafe has become a gathering place for creatives, students, early risers, and late-night thinkers alike. We host monthly cupping sessions, support local artists with rotating gallery walls, and donate a portion of every sale to sustainable farming initiatives.</p>
+          </div>
+          <div class="img-placeholder" style="height:400px;">[ Founder at Work Photo ]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Values -->
+    <div class="about-values">
+      <div class="container">
+        <div class="section-heading">
+          <h2>What We Stand For</h2>
+          <p>Three principles that guide everything we do</p>
+        </div>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">&loz;</div>
+            <h3>Quality First</h3>
+            <p>From green bean selection to the final pour, we never compromise. Every step in our process is deliberate, tested, and refined to deliver the best possible cup.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">&sim;</div>
+            <h3>Sustainable Sourcing</h3>
+            <p>We pay above fair-trade prices, invest in farm-level processing improvements, and prioritize environmental stewardship across our supply chain.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">&sect;</div>
+            <h3>Community Driven</h3>
+            <p>Our doors are open to everyone. We create spaces for connection, host events that spark conversation, and believe that great coffee brings great people together.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="about-team">
+      <div class="container">
+        <div class="section-heading">
+          <h2>The People Behind the Cup</h2>
+          <p>Passionate individuals dedicated to the craft of coffee</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-card-body">
+              <h3>Arjun Mehta</h3>
+              <p class="role">Founder</p>
+              <p>Turned a lifelong coffee obsession into Coffee Culture. Still tastes every new batch himself.</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-card-body">
+              <h3>Priya Sharma</h3>
+              <p class="role">Head Barista</p>
+              <p>Nationally ranked latte artist with 8 years behind the bar. Believes milk texture is an art form.</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-card-body">
+              <h3>Vikram Rao</h3>
+              <p class="role">Roast Master</p>
+              <p>Trained in specialty roasting in Melbourne. Obsessed with finding the perfect roast curve for each origin.</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-card-body">
+              <h3>Ananya Iyer</h3>
+              <p class="role">Cafe Manager</p>
+              <p>Keeps the operations humming with warmth and precision. The heartbeat of our daily experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="about-timeline">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our Journey</h2>
+          <p>Milestones that shaped Coffee Culture</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2018</div>
+            <p class="timeline-text">Opened our first location in Coffee District.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2019</div>
+            <p class="timeline-text">Launched our in-house roasting program.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2021</div>
+            <p class="timeline-text">Expanded to online delivery.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2023</div>
+            <p class="timeline-text">Celebrated 50,000 cups served.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REVIEWS PAGE ==================== -->
+<section class="page-section" id="page-reviews">
+  <div class="reviews-page">
+    <div class="container">
+      <div class="section-heading">
+        <h2>What Our Guests Say</h2>
+        <p>Honest reviews from our coffee community.</p>
+      </div>
+
+      <div class="review-summary-bar" id="reviewSummaryBar"></div>
+
+      <div class="reviews-controls">
+        <div class="review-sort">
+          <label for="reviewSortSelect" style="font-size:0.85rem;margin-right:8px;color:var(--color-muted);">Sort by:</label>
+          <select id="reviewSortSelect" onchange="sortReviews()">
+            <option value="recent">Most Recent</option>
+            <option value="highest">Highest Rated</option>
+            <option value="lowest">Lowest Rated</option>
+          </select>
+        </div>
+        <div class="review-filter-btns" id="reviewFilterBtns"></div>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid"></div>
+
+      <!-- Write a Review -->
+      <div class="write-review-section">
+        <h3>Leave a Review</h3>
+        <form id="reviewForm" onsubmit="submitReview(event)">
+          <div class="form-group">
+            <label for="reviewName">Name</label>
+            <input type="text" id="reviewName" required>
+            <div class="form-error">Name is required.</div>
+          </div>
+          <div class="form-group">
+            <label for="reviewEmail">Email</label>
+            <input type="email" id="reviewEmail" required>
+            <div class="form-error">Please enter a valid email.</div>
+          </div>
+          <div class="form-group">
+            <label>Star Rating</label>
+            <div class="star-selector" id="starSelector"></div>
+            <div class="form-error" id="starError" style="display:none;">Please select a rating.</div>
+          </div>
+          <div class="form-group">
+            <label for="reviewTitle">Review Title</label>
+            <input type="text" id="reviewTitle" required>
+            <div class="form-error">Title is required.</div>
+          </div>
+          <div class="form-group">
+            <label for="reviewBody">Review</label>
+            <textarea id="reviewBody" required minlength="20" placeholder="Share your experience (at least 20 characters)..."></textarea>
+            <div class="form-error">Review must be at least 20 characters.</div>
+          </div>
+          <div class="form-message success" id="reviewSuccess">Thank you for your review! It has been posted.</div>
+          <button type="submit" class="btn-filled" style="width:100%;padding:14px;">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<section class="page-section" id="page-contact">
+  <div class="contact-page">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-form-section">
+          <h2>Get in Touch</h2>
+          <p class="sub">Drop us a message and we will get back to you shortly.</p>
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <div class="form-group">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" required>
+              <div class="form-error">Name is required.</div>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" required>
+              <div class="form-error">Please enter a valid email.</div>
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone (Optional)</label>
+              <input type="tel" id="contactPhone">
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <select id="contactSubject" required>
+                <option value="">Select a subject</option>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Order Issue">Order Issue</option>
+                <option value="Feedback">Feedback</option>
+                <option value="Catering">Catering</option>
+                <option value="Partnership">Partnership</option>
+              </select>
+              <div class="form-error">Please select a subject.</div>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" required minlength="30" placeholder="Your message (at least 30 characters)..."></textarea>
+              <div class="form-error">Message must be at least 30 characters.</div>
+            </div>
+            <div class="form-message success" id="contactSuccess">Your message has been sent. We will get back to you within 24 hours.</div>
+            <button type="submit" class="btn-filled" style="width:100%;padding:14px;">Send Message</button>
+          </form>
+        </div>
+        <div class="contact-info-section">
+          <div class="contact-info-block">
+            <h4>Phone</h4>
+            <p>+91 98765 43210</p>
+          </div>
+          <div class="contact-info-block">
+            <h4>Email</h4>
+            <p>hello@coffeeculture.in</p>
+          </div>
+          <div class="contact-info-block">
+            <h4>Address</h4>
+            <p>42 Brew Lane, Coffee District<br>Hyderabad 500001</p>
+          </div>
+          <div class="contact-info-block">
+            <h4>Hours</h4>
+            <p>Mon - Fri: 7am - 9pm<br>Sat - Sun: 8am - 10pm</p>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Twitter / X</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CART SIDEBAR ==================== -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>Your Order</h2>
+    <button class="cart-close-btn" onclick="closeCart()" aria-label="Close cart">X</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <!-- Rendered by JS -->
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-totals" id="cartTotals"></div>
+    <button class="cart-checkout-btn" onclick="openCheckoutModal()">Proceed to Checkout</button>
+    <button class="cart-empty-link" onclick="emptyCart()">Empty Cart</button>
+  </div>
+</div>
+
+<!-- Cart Floating Button -->
+<button class="cart-btn-floating" id="cartFloatingBtn" onclick="openCart()" aria-label="Open cart">
+  Cart
+  <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+</button>
+
+<!-- ==================== CHECKOUT MODAL ==================== -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal checkout-modal">
+    <button class="modal-close" onclick="closeModal('checkout')" aria-label="Close checkout">X</button>
+
+    <!-- Step 1: Order Summary -->
+    <div class="checkout-step active" id="checkoutStep1">
+      <h2>Order Summary</h2>
+      <p class="modal-sub">Review your order before proceeding.</p>
+      <div class="checkout-items" id="checkoutItems"></div>
+      <div class="checkout-totals" id="checkoutTotals"></div>
+      <button class="btn-filled" style="width:100%;padding:14px;margin-top:20px;" onclick="goToCheckoutStep(2)">Continue</button>
+    </div>
+
+    <!-- Step 2: Delivery Details -->
+    <div class="checkout-step" id="checkoutStep2">
+      <h2>Delivery Details</h2>
+      <p class="modal-sub">Where should we deliver your order?</p>
+      <form id="checkoutForm" onsubmit="placeOrder(event)">
+        <div class="form-group">
+          <label for="checkFullName">Full Name</label>
+          <input type="text" id="checkFullName" required>
+          <div class="form-error">Full name is required.</div>
+        </div>
+        <div class="form-group">
+          <label for="checkPhone">Phone Number</label>
+          <input type="tel" id="checkPhone" required>
+          <div class="form-error">Please enter a valid 10-digit phone number.</div>
+        </div>
+        <div class="form-group">
+          <label for="checkEmail">Email</label>
+          <input type="email" id="checkEmail" required>
+          <div class="form-error">Please enter a valid email.</div>
+        </div>
+        <div class="form-group">
+          <label for="checkAddress">Delivery Address</label>
+          <textarea id="checkAddress" required></textarea>
+          <div class="form-error">Address is required.</div>
+        </div>
+        <div class="form-group">
+          <label for="checkCity">City</label>
+          <input type="text" id="checkCity" required>
+          <div class="form-error">City is required.</div>
+        </div>
+        <div class="form-group">
+          <label for="checkPincode">Pincode</label>
+          <input type="text" id="checkPincode" required>
+          <div class="form-error">Please enter a valid 6-digit pincode.</div>
+        </div>
+        <button type="submit" class="btn-filled" style="width:100%;padding:14px;">Place Order</button>
+      </form>
+    </div>
+
+    <!-- Step 3: Confirmation -->
+    <div class="checkout-step" id="checkoutStep3">
+      <div class="order-confirmation">
+        <div class="checkmark-circle"></div>
+        <h3>Order Placed!</h3>
+        <p class="order-id" id="confirmOrderId"></p>
+        <p class="order-eta" id="confirmETA"></p>
+        <p class="order-address-summary" id="confirmAddress"></p>
+        <div class="confirmation-buttons">
+          <button class="btn-filled" onclick="trackOrder()">Track My Order</button>
+          <button class="btn-ghost" style="color:var(--color-charcoal);border-color:var(--color-border);" onclick="closeModal('checkout'); navigateTo('menu');">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SIGN IN MODAL ==================== -->
+<div class="modal-overlay" id="signinOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signin')" aria-label="Close sign in">X</button>
+    <h2>Welcome Back</h2>
+    <p class="modal-sub">Sign in to your Coffee Culture account.</p>
+    <div class="form-message error" id="signinError">Incorrect email or password.</div>
+    <div class="form-message success" id="signinForgot" style="display:none;">Password reset instructions have been sent to your email.</div>
+    <form id="signinForm" onsubmit="handleSignIn(event)">
+      <div class="form-group">
+        <label for="signinEmail">Email</label>
+        <input type="email" id="signinEmail" required>
+        <div class="form-error">Please enter a valid email.</div>
+      </div>
+      <div class="form-group">
+        <label for="signinPassword">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="signinPassword" required minlength="8">
+          <button type="button" class="password-toggle" onclick="togglePassword('signinPassword', this)">Show</button>
+        </div>
+        <div class="form-error">Password must be at least 8 characters.</div>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="signinRemember">
+        <label for="signinRemember">Remember me</label>
+      </div>
+      <button type="submit" class="btn-filled" style="width:100%;padding:14px;">Sign In</button>
+    </form>
+    <p style="text-align:center;margin-top:12px;">
+      <button type="button" style="background:none;border:none;color:var(--color-crema);font-family:'DM Sans',sans-serif;font-size:0.85rem;cursor:pointer;" onclick="showForgotPassword()">Forgot Password?</button>
+    </p>
+    <div class="form-divider"><span>or</span></div>
+    <p class="form-link">
+      <button type="button" onclick="closeModal('signin'); openModal('signup');">Create an account</button>
+    </p>
+  </div>
+</div>
+
+<!-- ==================== SIGN UP MODAL ==================== -->
+<div class="modal-overlay" id="signupOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup')" aria-label="Close sign up">X</button>
+    <h2>Create Account</h2>
+    <p class="modal-sub">Join the Coffee Culture community.</p>
+    <div class="form-message error" id="signupError"></div>
+    <form id="signupForm" onsubmit="handleSignUp(event)">
+      <div class="form-group">
+        <label for="signupName">Full Name</label>
+        <input type="text" id="signupName" required>
+        <div class="form-error">Full name is required.</div>
+      </div>
+      <div class="form-group">
+        <label for="signupEmail">Email</label>
+        <input type="email" id="signupEmail" required>
+        <div class="form-error">Please enter a valid email.</div>
+      </div>
+      <div class="form-group">
+        <label for="signupPassword">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="signupPassword" required minlength="8">
+          <button type="button" class="password-toggle" onclick="togglePassword('signupPassword', this)">Show</button>
+        </div>
+        <div class="form-error">Password must be at least 8 characters.</div>
+      </div>
+      <div class="form-group">
+        <label for="signupConfirm">Confirm Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="signupConfirm" required>
+          <button type="button" class="password-toggle" onclick="togglePassword('signupConfirm', this)">Show</button>
+        </div>
+        <div class="form-error" id="signupConfirmError">Passwords do not match.</div>
+      </div>
+      <div class="form-group">
+        <label for="signupPhone">Phone Number (Optional)</label>
+        <input type="tel" id="signupPhone">
+        <div class="form-error">Please enter a valid 10-digit phone number.</div>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="signupTerms" required>
+        <label for="signupTerms">I agree to the Terms and Privacy Policy</label>
+      </div>
+      <div class="form-error" id="termsError" style="display:none;margin-bottom:12px;">You must agree to the Terms and Privacy Policy.</div>
+      <button type="submit" class="btn-filled" style="width:100%;padding:14px;">Create Account</button>
+    </form>
+    <div class="form-divider"><span>or</span></div>
+    <p class="form-link">
+      Already have an account? <button type="button" onclick="closeModal('signup'); openModal('signin');">Sign In</button>
+    </p>
+  </div>
+</div>
+
+<!-- ==================== TOAST CONTAINER ==================== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ==================== 1. DATA DEFINITIONS ====================
+const menuItems = [
+  { id: 1, name: 'Espresso Shot', category: 'Espresso', description: 'A pure, intense single shot of our house blend. Bold, aromatic, and unapologetic.', price: 120, imagePlaceholder: '<img src="Espresso.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Espresso Shot">', popular: true },
+  { id: 2, name: 'Americano', category: 'Espresso', description: 'Espresso softened with hot water for a smooth, long coffee experience.', price: 150, imagePlaceholder: '<img src="americano.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Americano">', popular: false },
+  { id: 3, name: 'Cappuccino', category: 'Espresso', description: 'Equal parts espresso, steamed milk, and velvety foam. A timeless classic.', price: 180, imagePlaceholder: '<img src="Cappuccino.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Cappuccino">', popular: true },
+  { id: 4, name: 'Flat White', category: 'Espresso', description: 'Silky micro-foam poured over a double espresso. Minimalist perfection.', price: 200, imagePlaceholder: '<img src="flat white.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Flat White">', popular: true },
+  { id: 5, name: 'Macchiato', category: 'Espresso', description: 'Espresso stained with just a touch of foam. Strong and straightforward.', price: 190, imagePlaceholder: '<img src="Macchiato.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Macchiato">', popular: false },
+  { id: 6, name: 'Classic Cold Brew', category: 'Cold Brew', description: 'Steeped for 18 hours. Smooth, low-acid, and naturally sweet.', price: 220, imagePlaceholder: '<img src="Classic Cold Brew.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Classic Cold Brew">', popular: true },
+  { id: 7, name: 'Vanilla Cold Brew', category: 'Cold Brew', description: 'Our cold brew infused with house-made Madagascar vanilla syrup.', price: 250, imagePlaceholder: '<img src="Vanilla Cold Brew.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Vanilla Cold Brew">', popular: false },
+  { id: 8, name: 'Nitro Cold Brew', category: 'Cold Brew', description: 'Cold brew on tap, infused with nitrogen for a creamy, stout-like finish.', price: 280, imagePlaceholder: '<img src="Nitro Cold Brew.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Nitro Cold Brew">', popular: true }
+];
+
+let reviewsData = [
+  { id: 1, name: 'Sneha Kapoor', rating: 5, date: '2024-01-15', title: 'Absolutely Outstanding', body: 'The best coffee I have had in Hyderabad, hands down. The flat white is perfectly textured and the ambiance is incredible. I come here every weekend now — it has become my ritual.' },
+  { id: 2, name: 'Rahul Deshmukh', rating: 5, date: '2024-02-02', title: 'A Hidden Gem', body: 'Stumbled upon this place during a walk and I am so glad I did. The nitro cold brew is unlike anything else in the city. Creamy, smooth, and genuinely addictive.' },
+  { id: 3, name: 'Meera Joshi', rating: 4, date: '2024-02-18', title: 'Great Coffee, Cozy Space', body: 'Really love the attention to detail here. The cappuccino was perfect and the croissant was wonderfully flaky. Only wish they had more seating during peak hours.' },
+  { id: 4, name: 'Aditya Narayan', rating: 5, date: '2024-03-05', title: 'Coffee Perfection', body: 'As a coffee snob, I can confirm this place takes their craft seriously. The single-origin pour-over was exceptional — clean, bright, and full of character.' },
+  { id: 5, name: 'Prerna Malhotra', rating: 5, date: '2024-03-22', title: 'My Happy Place', body: 'The rose latte is unlike anything I have ever tasted. Beautiful, fragrant, and perfectly balanced. The staff is incredibly warm and knowledgeable about their beans.' },
+  { id: 6, name: 'Karthik Reddy', rating: 4, date: '2024-04-10', title: 'Consistently Great', body: 'I have been coming here for months and they never disappoint. The quality is consistent, the music is tasteful, and the dalgona coffee is a must-try. Four stars because parking can be tricky.' },
+  { id: 7, name: 'Anjali Menon', rating: 5, date: '2024-05-01', title: 'Worth Every Rupee', body: 'Yes, it is slightly premium, but you are paying for genuinely exceptional coffee. The masala chai here ruined all other chai for me — it is that good.' },
+  { id: 8, name: 'Rohan Bhatia', rating: 5, date: '2024-05-18', title: 'The Best Ambiance in Town', body: 'This is where I come when I need to think, write, or just breathe. The atmosphere is calm yet energising. And the mushroom coffee? Surprisingly good and keeps me focused for hours.' },
+  { id: 9, name: 'Divya Srinivasan', rating: 4, date: '2024-06-03', title: 'Lovely Experience', body: 'Had a wonderful afternoon here. The almond tart was delicious and paired perfectly with the Earl Grey. Would love to see more food options on the menu.' },
+  { id: 10, name: 'Aryan Gupta', rating: 5, date: '2024-06-20', title: 'Became a Regular Instantly', body: 'First visit turned into a second, then a third, and now I am here almost every day. The espresso shot is clean and punchy, and the baristas genuinely care about their craft.' },
+  { id: 11, name: 'Nandini Rao', rating: 3, date: '2024-07-08', title: 'Good But Could Be Better', body: 'The coffee itself is excellent — no complaints there. But on a busy Saturday, the wait time was nearly 20 minutes for a cold brew. Service could be faster during rush hours.' },
+  { id: 12, name: 'Siddharth Verma', rating: 5, date: '2024-07-25', title: 'World-Class Coffee in Hyderabad', body: 'I have had specialty coffee in cities around the world and Coffee Culture absolutely holds its own. The cold brew tonic is creative, refreshing, and brilliantly executed. Bravo.' }
+];
+
+let users = [];
+
+// ==================== 2. STATE VARIABLES ====================
+window.cart = [];
+window.activeOrder = null;
+let currentUser = null;
+let activeFilter = 'All';
+let activeReviewFilter = 'All';
+let activeSortOption = 'recent';
+let selectedStarRating = 0;
+let deliveryIntervalId = null;
+let menuQuantities = {};
+
+// ==================== 3. NAVIGATION & SPA ROUTER ====================
+function navigateTo(page) {
+  // Clear previous delivery interval
+  if (deliveryIntervalId) {
+    clearInterval(deliveryIntervalId);
+    deliveryIntervalId = null;
+  }
+
+  // Hide all pages
+  document.querySelectorAll('.page-section').forEach(function(s) {
+    s.classList.remove('active');
+    s.style.opacity = '0';
+  });
+
+  // Show target page
+  var target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    setTimeout(function() { target.style.opacity = '1'; }, 10);
+  }
+
+  // Update nav links
+  document.querySelectorAll('.nav-link').forEach(function(a) {
+    a.classList.remove('active');
+    if (a.getAttribute('data-page') === page) a.classList.add('active');
+  });
+  document.querySelectorAll('.mobile-link').forEach(function(a) {
+    a.classList.remove('active');
+    if (a.getAttribute('data-page') === page) a.classList.add('active');
+  });
+
+  // Close mobile menu
+  closeMobileMenu();
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Page-specific init
+  if (page === 'delivery') initDeliveryPage();
+  if (page === 'reviews') renderReviews();
+}
+
+// ==================== 4. NAVBAR LOGIC ====================
+// Scroll behavior
+window.addEventListener('scroll', function() {
+  var navbar = document.getElementById('navbar');
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// Hamburger
+function toggleMobileMenu() {
+  var menu = document.getElementById('mobileMenu');
+  var btn = document.getElementById('hamburgerBtn');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+}
+
+// Auth state update
+function updateNavAuth() {
+  var greeting = document.getElementById('navGreeting');
+  var userName = document.getElementById('navUserName');
+  var signoutBtn = document.getElementById('navSignOut');
+  var signinBtn = document.getElementById('navSignInBtn');
+  var signupBtn = document.getElementById('navSignUpBtn');
+
+  if (currentUser) {
+    greeting.style.display = 'inline';
+    userName.textContent = currentUser.name;
+    signoutBtn.style.display = 'inline';
+    signinBtn.style.display = 'none';
+    signupBtn.style.display = 'none';
+  } else {
+    greeting.style.display = 'none';
+    signoutBtn.style.display = 'none';
+    signinBtn.style.display = 'inline-block';
+    signupBtn.style.display = 'inline-block';
+  }
+}
+
+function signOut() {
+  currentUser = null;
+  updateNavAuth();
+  showToast('You have been signed out.', 'success');
+}
+
+// ==================== 5. MENU PAGE ====================
+function renderMenuItems() {
+  var grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+
+  menuItems.forEach(function(item) {
+    var show = activeFilter === 'All' || item.category === activeFilter;
+    var card = document.createElement('div');
+    card.className = 'menu-card';
+    card.style.display = show ? 'block' : 'none';
+    card.id = 'menu-card-' + item.id;
+
+    var qty = menuQuantities[item.id] || 0;
+
+    card.innerHTML =
+      '<div class="img-placeholder" style="height:200px;border-radius:0;">' + item.imagePlaceholder + '</div>' +
+      (item.popular ? '<div class="popular-badge">Popular</div>' : '') +
+      '<div class="menu-card-body">' +
+        '<h3>' + item.name + '</h3>' +
+        '<p class="category-label">' + item.category + '</p>' +
+        '<p class="description">' + item.description + '</p>' +
+        '<p class="price">&#8377; ' + item.price + '</p>' +
+        '<div class="qty-control">' +
+          '<button class="qty-btn" onclick="changeQty(' + item.id + ', -1)" aria-label="Decrease quantity">-</button>' +
+          '<div class="qty-display" id="qty-' + item.id + '">' + qty + '</div>' +
+          '<button class="qty-btn" onclick="changeQty(' + item.id + ', 1)" aria-label="Increase quantity">+</button>' +
+        '</div>' +
+        '<button class="add-to-cart-btn" onclick="addToCart(' + item.id + ')">Add to Cart</button>' +
+      '</div>';
+
+    grid.appendChild(card);
+  });
+}
+
+function renderFilterBar() {
+  var bar = document.getElementById('filterBar');
+  var categories = ['All', 'Espresso', 'Cold Brew'];
+  bar.innerHTML = '';
+  categories.forEach(function(cat) {
+    var btn = document.createElement('button');
+    btn.className = 'filter-btn' + (activeFilter === cat ? ' active' : '');
+    btn.textContent = cat;
+    btn.onclick = function() {
+      activeFilter = cat;
+      renderFilterBar();
+      filterMenu();
+    };
+    bar.appendChild(btn);
+  });
+}
+
+function filterMenu() {
+  menuItems.forEach(function(item) {
+    var card = document.getElementById('menu-card-' + item.id);
+    if (card) {
+      var show = activeFilter === 'All' || item.category === activeFilter;
+      card.style.display = show ? 'block' : 'none';
+    }
+  });
+}
+
+function changeQty(itemId, delta) {
+  var current = menuQuantities[itemId] || 0;
+  var newQty = Math.max(0, current + delta);
+  menuQuantities[itemId] = newQty;
+  var display = document.getElementById('qty-' + itemId);
+  if (display) display.textContent = newQty;
+}
+
+function addToCart(itemId) {
+  var item = menuItems.find(function(i) { return i.id === itemId; });
+  if (!item) return;
+
+  var qty = menuQuantities[itemId] || 0;
+  if (qty === 0) qty = 1;
+
+  var cartItem = window.cart.find(function(c) { return c.id === itemId; });
+  if (cartItem) {
+    cartItem.quantity += qty;
+  } else {
+    window.cart.push({ id: item.id, name: item.name, price: item.price, quantity: qty });
+  }
+
+  // Reset quantity display
+  menuQuantities[itemId] = 0;
+  var display = document.getElementById('qty-' + itemId);
+  if (display) display.textContent = '0';
+
+  updateCartBadge();
+  showToast(item.name + ' added to cart.', 'success');
+}
+
+// ==================== 6. CART ====================
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartSidebar').classList.add('open');
+  renderCart();
+}
+
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+}
+
+function renderCart() {
+  var body = document.getElementById('cartBody');
+  var footer = document.getElementById('cartFooter');
+
+  if (window.cart.length === 0) {
+    body.innerHTML =
+      '<div class="cart-empty">' +
+        '<p>Your cart is empty. Explore our menu above.</p>' +
+        '<button class="btn-filled" onclick="closeCart(); navigateTo(\'menu\');">Browse Menu</button>' +
+      '</div>';
+    footer.style.display = 'none';
+    return;
+  }
+
+  footer.style.display = 'block';
+  var html = '';
+  window.cart.forEach(function(item, idx) {
+    html +=
+      '<div class="cart-item">' +
+        '<div class="cart-item-info">' +
+          '<h4>' + item.name + '</h4>' +
+          '<p class="cart-item-price">&#8377; ' + item.price + ' each</p>' +
+        '</div>' +
+        '<div class="cart-item-qty">' +
+          '<button onclick="updateCartQty(' + idx + ', -1)" aria-label="Decrease">-</button>' +
+          '<span>' + item.quantity + '</span>' +
+          '<button onclick="updateCartQty(' + idx + ', 1)" aria-label="Increase">+</button>' +
+        '</div>' +
+        '<div class="cart-item-total">&#8377; ' + (item.price * item.quantity) + '</div>' +
+        '<button class="cart-item-remove" onclick="removeCartItem(' + idx + ')" aria-label="Remove item">Remove</button>' +
+      '</div>';
+  });
+  body.innerHTML = html;
+
+  // Totals
+  var subtotal = window.cart.reduce(function(sum, i) { return sum + i.price * i.quantity; }, 0);
+  var deliveryFee = subtotal > 500 ? 0 : 49;
+  var total = subtotal + deliveryFee;
+
+  document.getElementById('cartTotals').innerHTML =
+    '<div class="total-row"><span>Subtotal</span><span>&#8377; ' + subtotal + '</span></div>' +
+    '<div class="total-row"><span>Delivery Fee</span><span>' + (deliveryFee === 0 ? 'Free' : '&#8377; ' + deliveryFee) + '</span></div>' +
+    '<div class="total-row grand-total"><span>Total</span><span>&#8377; ' + total + '</span></div>';
+}
+
+function updateCartQty(idx, delta) {
+  window.cart[idx].quantity += delta;
+  if (window.cart[idx].quantity <= 0) {
+    window.cart.splice(idx, 1);
+  }
+  updateCartBadge();
+  renderCart();
+}
+
+function removeCartItem(idx) {
+  window.cart.splice(idx, 1);
+  updateCartBadge();
+  renderCart();
+}
+
+function emptyCart() {
+  window.cart = [];
+  updateCartBadge();
+  renderCart();
+  showToast('Cart has been emptied.', 'success');
+}
+
+function updateCartBadge() {
+  var badge = document.getElementById('cartBadge');
+  var count = window.cart.reduce(function(sum, i) { return sum + i.quantity; }, 0);
+  if (count > 0) {
+    badge.style.display = 'flex';
+    badge.textContent = count;
+    badge.classList.remove('pulse');
+    void badge.offsetWidth; // trigger reflow
+    badge.classList.add('pulse');
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+// ==================== 7. CHECKOUT MODAL ====================
+function openCheckoutModal() {
+  if (window.cart.length === 0) return;
+  closeCart();
+
+  // Reset to step 1
+  document.querySelectorAll('.checkout-step').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('checkoutStep1').classList.add('active');
+
+  // Render summary
+  var itemsHtml = '';
+  window.cart.forEach(function(item) {
+    itemsHtml += '<div class="checkout-item-row"><span>' + item.name + ' x ' + item.quantity + '</span><span>&#8377; ' + (item.price * item.quantity) + '</span></div>';
+  });
+  document.getElementById('checkoutItems').innerHTML = itemsHtml;
+
+  var subtotal = window.cart.reduce(function(sum, i) { return sum + i.price * i.quantity; }, 0);
+  var deliveryFee = subtotal > 500 ? 0 : 49;
+  var total = subtotal + deliveryFee;
+
+  document.getElementById('checkoutTotals').innerHTML =
+    '<div class="total-row"><span>Subtotal</span><span>&#8377; ' + subtotal + '</span></div>' +
+    '<div class="total-row"><span>Delivery Fee</span><span>' + (deliveryFee === 0 ? 'Free' : '&#8377; ' + deliveryFee) + '</span></div>' +
+    '<div class="total-row grand"><span>Total</span><span>&#8377; ' + total + '</span></div>';
+
+  openModal('checkout');
+}
+
+function goToCheckoutStep(step) {
+  document.querySelectorAll('.checkout-step').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('checkoutStep' + step).classList.add('active');
+}
+
+function placeOrder(e) {
+  e.preventDefault();
+
+  // Clear previous errors
+  document.querySelectorAll('#checkoutStep2 .form-group').forEach(function(g) { g.classList.remove('has-error'); });
+
+  var name = document.getElementById('checkFullName').value.trim();
+  var phone = document.getElementById('checkPhone').value.trim();
+  var email = document.getElementById('checkEmail').value.trim();
+  var address = document.getElementById('checkAddress').value.trim();
+  var city = document.getElementById('checkCity').value.trim();
+  var pincode = document.getElementById('checkPincode').value.trim();
+
+  var valid = true;
+
+  if (!name) { setFieldError('checkFullName'); valid = false; }
+  if (!/^\d{10}$/.test(phone)) { setFieldError('checkPhone'); valid = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError('checkEmail'); valid = false; }
+  if (!address) { setFieldError('checkAddress'); valid = false; }
+  if (!city) { setFieldError('checkCity'); valid = false; }
+  if (!/^\d{6}$/.test(pincode)) { setFieldError('checkPincode'); valid = false; }
+
+  if (!valid) return;
+
+  // Generate order
+  var orderId = 'CC-' + String(Math.floor(10000 + Math.random() * 90000));
+  var deliveryMinutes = Math.floor(25 + Math.random() * 21); // 25-45
+  var estimatedTime = Date.now() + deliveryMinutes * 60000;
+
+  var subtotal = window.cart.reduce(function(sum, i) { return sum + i.price * i.quantity; }, 0);
+  var deliveryFee = subtotal > 500 ? 0 : 49;
+  var total = subtotal + deliveryFee;
+
+  window.activeOrder = {
+    orderId: orderId,
+    items: window.cart.map(function(i) { return { name: i.name, quantity: i.quantity, price: i.price }; }),
+    subtotal: subtotal,
+    deliveryFee: deliveryFee,
+    total: total,
+    estimatedDeliveryTime: estimatedTime,
+    totalDuration: deliveryMinutes * 60000,
+    orderPlacedAt: Date.now(),
+    address: address + ', ' + city + ' ' + pincode,
+    phone: phone,
+    name: name,
+    email: email
+  };
+
+  // Confirmation
+  document.getElementById('confirmOrderId').textContent = 'Order #' + orderId;
+  var eta = new Date(estimatedTime);
+  var hours = eta.getHours();
+  var mins = eta.getMinutes();
+  var ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12;
+  document.getElementById('confirmETA').textContent = 'Estimated Delivery: ' + hours + ':' + String(mins).padStart(2, '0') + ' ' + ampm + ' (approx. ' + deliveryMinutes + ' minutes)';
+  document.getElementById('confirmAddress').textContent = 'Delivering to: ' + address + ', ' + city + ' ' + pincode;
+
+  // Clear cart
+  window.cart = [];
+  updateCartBadge();
+
+  // Show step 3
+  goToCheckoutStep(3);
+}
+
+function trackOrder() {
+  closeModal('checkout');
+  navigateTo('delivery');
+}
+
+function setFieldError(fieldId) {
+  var field = document.getElementById(fieldId);
+  if (field) {
+    field.closest('.form-group').classList.add('has-error');
+  }
+}
+
+// ==================== 8. DELIVERY PAGE ====================
+function initDeliveryPage() {
+  // Clear any existing interval
+  if (deliveryIntervalId) {
+    clearInterval(deliveryIntervalId);
+    deliveryIntervalId = null;
+  }
+
+  var emptyEl = document.getElementById('deliveryEmpty');
+  var activeEl = document.getElementById('deliveryActive');
+  var deliveredMsg = document.getElementById('deliveredMessage');
+
+  if (!window.activeOrder) {
+    emptyEl.style.display = 'block';
+    activeEl.style.display = 'none';
+    return;
+  }
+
+  emptyEl.style.display = 'none';
+  activeEl.style.display = 'block';
+  deliveredMsg.style.display = 'none';
+
+  // Populate header
+  document.getElementById('deliveryOrderId').textContent = 'Order #' + window.activeOrder.orderId;
+  document.getElementById('deliveryAddress').textContent = 'Delivery to: ' + window.activeOrder.address;
+
+  var itemsText = window.activeOrder.items.map(function(i) { return i.name + ' x' + i.quantity; }).join(', ');
+  document.getElementById('deliveryItems').textContent = 'Items: ' + itemsText;
+
+  // ETA
+  var eta = new Date(window.activeOrder.estimatedDeliveryTime);
+  var hours = eta.getHours();
+  var mins = eta.getMinutes();
+  var ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12;
+  document.getElementById('deliveryETA').textContent = hours + ':' + String(mins).padStart(2, '0') + ' ' + ampm;
+  document.getElementById('deliveryAddressDetail').textContent = window.activeOrder.address;
+  document.getElementById('deliveryPhone').textContent = window.activeOrder.phone;
+  document.getElementById('deliveryTotal').textContent = '\u20B9 ' + window.activeOrder.total;
+
+  // Start countdown
+  updateDeliveryStatus();
+  deliveryIntervalId = setInterval(updateDeliveryStatus, 1000);
+}
+
+function updateDeliveryStatus() {
+  if (!window.activeOrder) return;
+
+  var now = Date.now();
+  var remainingMs = window.activeOrder.estimatedDeliveryTime - now;
+  var totalDuration = window.activeOrder.totalDuration;
+  var elapsed = now - window.activeOrder.orderPlacedAt;
+  var progress = Math.min(100, (elapsed / totalDuration) * 100);
+
+  if (remainingMs <= 0) remainingMs = 0;
+
+  // Countdown
+  var totalSec = Math.floor(remainingMs / 1000);
+  var m = Math.floor(totalSec / 60);
+  var s = totalSec % 60;
+  document.getElementById('countdownTime').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+
+  // Progress bar
+  document.getElementById('progressBarFill').style.width = progress + '%';
+
+  // Status steps
+  var steps = document.querySelectorAll('#statusSteps .status-step');
+  var currentStep;
+  if (progress < 25) currentStep = 0;
+  else if (progress < 60) currentStep = 1;
+  else if (progress < 90) currentStep = 2;
+  else currentStep = 3;
+
+  steps.forEach(function(step, idx) {
+    step.classList.remove('completed', 'current');
+    if (idx < currentStep) step.classList.add('completed');
+    else if (idx === currentStep) step.classList.add('current');
+  });
+
+  // Delivered
+  if (progress >= 100) {
+    document.getElementById('countdownTime').textContent = '00:00';
+    document.getElementById('deliveredMessage').style.display = 'block';
+    steps.forEach(function(step) {
+      step.classList.remove('current');
+      step.classList.add('completed');
+    });
+    if (deliveryIntervalId) {
+      clearInterval(deliveryIntervalId);
+      deliveryIntervalId = null;
+    }
+  }
+}
+
+// ==================== 9. ABOUT PAGE (static) ====================
+
+// ==================== 10. REVIEWS PAGE ====================
+function renderReviewSummary() {
+  var bar = document.getElementById('reviewSummaryBar');
+  var total = reviewsData.length;
+  var sum = reviewsData.reduce(function(s, r) { return s + r.rating; }, 0);
+  var avg = total > 0 ? (sum / total).toFixed(1) : '0.0';
+
+  var fullStars = Math.floor(parseFloat(avg));
+  var starsHtml = '';
+  for (var i = 0; i < 5; i++) {
+    starsHtml += '<div class="' + (i < fullStars ? 'star-filled' : 'star-empty') + '"></div>';
+  }
+
+  bar.innerHTML =
+    '<div class="review-avg-number">' + avg + '</div>' +
+    '<div><div class="review-stars-display">' + starsHtml + '</div><p class="review-avg-text">out of 5</p></div>' +
+    '<div class="review-total-count">Based on ' + total + ' reviews</div>';
+}
+
+function renderReviewFilterBtns() {
+  var container = document.getElementById('reviewFilterBtns');
+  container.innerHTML = '';
+  var filters = ['All', '5 Stars', '4 Stars', '3 Stars', '2 Stars', '1 Star'];
+  filters.forEach(function(f) {
+    var btn = document.createElement('button');
+    btn.className = 'review-filter-btn' + (activeReviewFilter === f ? ' active' : '');
+    btn.textContent = f;
+    btn.onclick = function() {
+      activeReviewFilter = f;
+      renderReviewFilterBtns();
+      renderReviewCards();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function getFilteredSortedReviews() {
+  var filtered = reviewsData.slice();
+
+  // Filter
+  if (activeReviewFilter !== 'All') {
+    var starVal = parseInt(activeReviewFilter);
+    filtered = filtered.filter(function(r) { return r.rating === starVal; });
+  }
+
+  // Sort
+  if (activeSortOption === 'recent') {
+    filtered.sort(function(a, b) { return new Date(b.date) - new Date(a.date); });
+  } else if (activeSortOption === 'highest') {
+    filtered.sort(function(a, b) { return b.rating - a.rating; });
+  } else if (activeSortOption === 'lowest') {
+    filtered.sort(function(a, b) { return a.rating - b.rating; });
+  }
+
+  return filtered;
+}
+
+function renderReviewCards() {
+  var grid = document.getElementById('reviewsGrid');
+  var reviews = getFilteredSortedReviews();
+  grid.innerHTML = '';
+
+  if (reviews.length === 0) {
+    grid.innerHTML = '<p style="color:var(--color-muted);grid-column:1/-1;text-align:center;padding:32px;">No reviews matching this filter.</p>';
+    return;
+  }
+
+  reviews.forEach(function(review) {
+    var starsHtml = '';
+    for (var i = 0; i < 5; i++) {
+      starsHtml += '<div class="' + (i < review.rating ? 'star-filled' : 'star-empty') + '" style="width:14px;height:14px;"></div>';
+    }
+
+    var card = document.createElement('div');
+    card.className = 'review-card';
+    card.innerHTML =
+      '<div class="review-card-header">' +
+        '<span class="reviewer">' + review.name + '</span>' +
+        '<span class="review-date">' + review.date + '</span>' +
+      '</div>' +
+      '<div class="review-stars" style="display:flex;gap:3px;margin-bottom:12px;">' + starsHtml + '</div>' +
+      '<p class="review-title">' + review.title + '</p>' +
+      '<p class="review-body">' + review.body + '</p>';
+    grid.appendChild(card);
+  });
+}
+
+function renderReviews() {
+  renderReviewSummary();
+  renderReviewFilterBtns();
+  renderReviewCards();
+}
+
+function sortReviews() {
+  activeSortOption = document.getElementById('reviewSortSelect').value;
+  renderReviewCards();
+}
+
+// Star selector for review form
+function initStarSelector() {
+  var container = document.getElementById('starSelector');
+  container.innerHTML = '';
+  for (var i = 1; i <= 5; i++) {
+    (function(rating) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'star-select-btn' + (selectedStarRating >= rating ? ' active' : '');
+      btn.setAttribute('aria-label', rating + ' star');
+      btn.onclick = function() {
+        selectedStarRating = rating;
+        updateStarSelector();
+      };
+      container.appendChild(btn);
+    })(i);
+  }
+}
+
+function updateStarSelector() {
+  var btns = document.querySelectorAll('#starSelector .star-select-btn');
+  btns.forEach(function(btn, idx) {
+    if (idx < selectedStarRating) btn.classList.add('active');
+    else btn.classList.remove('active');
+  });
+}
+
+function submitReview(e) {
+  e.preventDefault();
+
+  // Reset errors
+  document.querySelectorAll('#reviewForm .form-group').forEach(function(g) { g.classList.remove('has-error'); });
+  document.getElementById('starError').style.display = 'none';
+
+  var name = document.getElementById('reviewName').value.trim();
+  var email = document.getElementById('reviewEmail').value.trim();
+  var title = document.getElementById('reviewTitle').value.trim();
+  var body = document.getElementById('reviewBody').value.trim();
+  var valid = true;
+
+  if (!name) { document.getElementById('reviewName').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('reviewEmail').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!title) { document.getElementById('reviewTitle').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!body || body.length < 20) { document.getElementById('reviewBody').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (selectedStarRating === 0) { document.getElementById('starError').style.display = 'block'; valid = false; }
+
+  if (!valid) return;
+
+  // Add review
+  var today = new Date();
+  var dateStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+
+  reviewsData.unshift({
+    id: Date.now(),
+    name: name,
+    rating: selectedStarRating,
+    date: dateStr,
+    title: title,
+    body: body
+  });
+
+  // Re-render
+  renderReviews();
+
+  // Show success
+  var successMsg = document.getElementById('reviewSuccess');
+  successMsg.classList.add('show');
+  setTimeout(function() { successMsg.classList.remove('show'); }, 4000);
+
+  // Clear form
+  document.getElementById('reviewForm').reset();
+  selectedStarRating = 0;
+  initStarSelector();
+
+  showToast('Thank you for your review! It has been posted.', 'success');
+}
+
+// ==================== 11. CONTACT PAGE ====================
+function submitContact(e) {
+  e.preventDefault();
+
+  // Reset
+  document.querySelectorAll('#contactForm .form-group').forEach(function(g) { g.classList.remove('has-error'); });
+
+  var name = document.getElementById('contactName').value.trim();
+  var email = document.getElementById('contactEmail').value.trim();
+  var subject = document.getElementById('contactSubject').value;
+  var message = document.getElementById('contactMessage').value.trim();
+  var valid = true;
+
+  if (!name) { document.getElementById('contactName').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('contactEmail').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!subject) { document.getElementById('contactSubject').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!message || message.length < 30) { document.getElementById('contactMessage').closest('.form-group').classList.add('has-error'); valid = false; }
+
+  if (!valid) return;
+
+  // Success
+  var successMsg = document.getElementById('contactSuccess');
+  successMsg.classList.add('show');
+  setTimeout(function() { successMsg.classList.remove('show'); }, 5000);
+
+  document.getElementById('contactForm').reset();
+  showToast('Your message has been sent successfully.', 'success');
+}
+
+// ==================== 12. AUTH MODALS ====================
+function openModal(type) {
+  var overlay = document.getElementById(type + 'Overlay');
+  if (overlay) {
+    overlay.classList.add('open');
+    // Reset form messages
+    overlay.querySelectorAll('.form-message').forEach(function(m) { m.classList.remove('show'); });
+    overlay.querySelectorAll('.form-group').forEach(function(g) { g.classList.remove('has-error'); });
+  }
+}
+
+function closeModal(type) {
+  var overlay = document.getElementById(type + 'Overlay');
+  if (overlay) overlay.classList.remove('open');
+}
+
+function togglePassword(fieldId, btn) {
+  var field = document.getElementById(fieldId);
+  if (field.type === 'password') {
+    field.type = 'text';
+    btn.textContent = 'Hide';
+  } else {
+    field.type = 'password';
+    btn.textContent = 'Show';
+  }
+}
+
+function showForgotPassword() {
+  var msg = document.getElementById('signinForgot');
+  msg.classList.add('show');
+  msg.style.display = 'block';
+  setTimeout(function() {
+    msg.classList.remove('show');
+    msg.style.display = 'none';
+  }, 4000);
+}
+
+function handleSignIn(e) {
+  e.preventDefault();
+
+  var errMsg = document.getElementById('signinError');
+  errMsg.classList.remove('show');
+  document.querySelectorAll('#signinForm .form-group').forEach(function(g) { g.classList.remove('has-error'); });
+
+  var email = document.getElementById('signinEmail').value.trim();
+  var password = document.getElementById('signinPassword').value;
+  var valid = true;
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('signinEmail').closest('.form-group').classList.add('has-error');
+    valid = false;
+  }
+  if (!password || password.length < 8) {
+    document.getElementById('signinPassword').closest('.form-group').classList.add('has-error');
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  var user = users.find(function(u) { return u.email === email && u.password === password; });
+  if (user) {
+    currentUser = user;
+    updateNavAuth();
+    closeModal('signin');
+    document.getElementById('signinForm').reset();
+    showToast('Welcome back, ' + user.name + '!', 'success');
+  } else {
+    errMsg.classList.add('show');
+  }
+}
+
+function handleSignUp(e) {
+  e.preventDefault();
+
+  var errMsg = document.getElementById('signupError');
+  errMsg.classList.remove('show');
+  document.getElementById('termsError').style.display = 'none';
+  document.querySelectorAll('#signupForm .form-group').forEach(function(g) { g.classList.remove('has-error'); });
+
+  var name = document.getElementById('signupName').value.trim();
+  var email = document.getElementById('signupEmail').value.trim();
+  var password = document.getElementById('signupPassword').value;
+  var confirm = document.getElementById('signupConfirm').value;
+  var phone = document.getElementById('signupPhone').value.trim();
+  var terms = document.getElementById('signupTerms').checked;
+  var valid = true;
+
+  if (!name) { document.getElementById('signupName').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('signupEmail').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!password || password.length < 8) { document.getElementById('signupPassword').closest('.form-group').classList.add('has-error'); valid = false; }
+  if (password !== confirm) {
+    document.getElementById('signupConfirm').closest('.form-group').classList.add('has-error');
+    valid = false;
+  }
+  if (phone && !/^\d{10}$/.test(phone)) {
+    document.getElementById('signupPhone').closest('.form-group').classList.add('has-error');
+    valid = false;
+  }
+  if (!terms) {
+    document.getElementById('termsError').style.display = 'block';
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  // Check existing
+  var existing = users.find(function(u) { return u.email === email; });
+  if (existing) {
+    errMsg.textContent = 'An account with this email already exists.';
+    errMsg.classList.add('show');
+    return;
+  }
+
+  // Register
+  var newUser = { name: name, email: email, password: password, phone: phone };
+  users.push(newUser);
+  currentUser = newUser;
+  updateNavAuth();
+  closeModal('signup');
+  document.getElementById('signupForm').reset();
+  showToast('Account created successfully. Welcome to Coffee Culture!', 'success');
+}
+
+// ==================== 13. TOAST NOTIFICATION SYSTEM ====================
+function showToast(message, type) {
+  type = type || 'success';
+  var container = document.getElementById('toastContainer');
+  var toast = document.createElement('div');
+  toast.className = 'toast' + (type === 'error' ? ' error' : '');
+  toast.textContent = message;
+  container.appendChild(toast);
+
+  setTimeout(function() {
+    toast.classList.add('out');
+    setTimeout(function() {
+      if (toast.parentNode) toast.parentNode.removeChild(toast);
+    }, 300);
+  }, 4000);
+}
+
+// ==================== 14. INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', function() {
+  // Render menu
+  renderFilterBar();
+  renderMenuItems();
+
+  // Render signatures (pick 3 popular items)
+  var sigItems = menuItems.filter(function(i) { return i.popular; }).slice(0, 3);
+  var sigGrid = document.getElementById('signaturesGrid');
+  sigItems.forEach(function(item) {
+    var card = document.createElement('div');
+    card.className = 'signature-card';
+    card.innerHTML =
+      '<div class="img-placeholder" style="height:200px;border-radius:0;">' + item.imagePlaceholder + '</div>' +
+      '<div class="signature-card-body">' +
+        '<h3>' + item.name + '</h3>' +
+        '<p>' + item.description + '</p>' +
+        '<p class="price">&#8377; ' + item.price + '</p>' +
+        '<button class="btn-filled" onclick="navigateTo(\'menu\')">Order Now</button>' +
+      '</div>';
+    sigGrid.appendChild(card);
+  });
+
+  // Featured testimonial
+  var featured = reviewsData[0];
+  document.getElementById('featuredQuote').textContent = featured.body;
+  document.getElementById('featuredReviewer').textContent = '-- ' + featured.name;
+
+  // Init star selector
+  initStarSelector();
+
+  // Init reviews
+  renderReviews();
+
+  // Update cart badge
+  updateCartBadge();
+
+  // Auth state
+  updateNavAuth();
+});
+</script>
+</body>
+</html>
